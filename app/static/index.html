@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prediksi Kuat Tekan Beton</title>
+    <meta
+      name="description"
+      content="Atur campuran beton, lalu lihat prediksi kuat tekannya dari model machine learning."
+    />
+    <link rel="icon" href="ikon.svg" type="image/svg+xml" />
+    <link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="grafik.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="kepala">
+      <h1>Prediksi kuat tekan beton</h1>
+      <nav aria-label="Bagian halaman">
+        <a href="#akurasi">Akurasi model</a>
+        <a href="#http">Alur HTTP</a>
+        <a href="/docs">Dokumentasi API</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="alat">
+        <section class="lempeng" aria-label="Hasil prediksi">
+          <canvas id="penampang" aria-hidden="true"></canvas>
+          <div class="tanda">
+            <p>Kuat tekan pada umur <span id="umur-hasil">28</span> hari</p>
+            <p class="angka"><output id="mpa" form="form">–</output> <span>MPa</span></p>
+            <p id="rentang">Menghitung prediksi pertama</p>
+            <p id="hasil-lab" class="hasil-lab" hidden></p>
+            <p id="luar-data" class="luar-data" hidden>Di luar data latih, kurang bisa dipegang</p>
+            <p id="status" class="status" role="status" hidden></p>
+          </div>
+          <p class="keterangan-lempeng">Ilustrasi penampang, mengikuti volume campuranmu</p>
+        </section>
+
+        <div class="dua-kolom">
+          <form id="form" novalidate>
+            <div class="judul-baris">
+              <h2>Campuran untuk 1 m³</h2>
+              <button type="button" id="tombol-contoh">Ambil contoh dari data uji</button>
+            </div>
+
+            <div id="daftar-bahan"></div>
+
+            <fieldset class="umur">
+              <legend>Umur beton saat diuji (hari)</legend>
+              <div id="pilihan-umur"></div>
+            </fieldset>
+
+            <p id="ringkasan" class="ringkasan"></p>
+            <p id="peringatan" class="peringatan" hidden></p>
+          </form>
+
+          <section aria-labelledby="judul-umur">
+            <div class="judul-baris">
+              <h2 id="judul-umur">Kekuatan seiring umur</h2>
+            </div>
+            <ul class="legenda">
+              <li><span class="kunci-garis"></span>Prediksi</li>
+              <li><span class="kunci-pita"></span>8 dari 10 hasil lab jatuh di sini</li>
+              <li id="legenda-lab" hidden><span class="kunci-titik"></span>Hasil lab</li>
+            </ul>
+            <div id="grafik-umur" class="grafik"></div>
+            <details>
+              <summary>Lihat angkanya</summary>
+              <div class="gulung" tabindex="0"><table id="tabel-umur"></table></div>
+            </details>
+            <p id="kelas" class="kelas"></p>
+          </section>
+        </div>
+      </div>
+
+      <section id="akurasi" class="bagian">
+        <h2>Seberapa tepat model ini?</h2>
+        <p id="teks-akurasi"></p>
+        <div class="dua-kolom">
+          <figure>
+            <figcaption>
+              <strong>Prediksi dibanding hasil lab</strong>
+              <span>Tiap titik satu data uji. Makin dekat ke garis putus-putus, makin tepat.</span>
+            </figcaption>
+            <div id="grafik-sebar" class="grafik"></div>
+            <details>
+              <summary>Lihat angkanya</summary>
+              <div class="gulung" tabindex="0"><table id="tabel-sebar"></table></div>
+            </details>
+          </figure>
+          <figure>
+            <figcaption>
+              <strong>Yang paling memengaruhi prediksi</strong>
+              <span>Bertambahnya kesalahan (MPa) kalau data itu diacak.</span>
+            </figcaption>
+            <div id="grafik-pengaruh" class="batang"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="http" class="bagian">
+        <h2>Yang terjadi setiap kali campuran berubah</h2>
+        <p>
+          Browser mengirim campuranmu ke server lewat HTTP POST. Server memeriksa isinya, menjalankan
+          model, lalu membalas dengan JSON. Ini permintaan terakhir dari halaman ini.
+        </p>
+        <p id="baris-http" class="baris-http"></p>
+        <div class="dua-kolom">
+          <figure>
+            <figcaption><strong>Dikirim browser</strong></figcaption>
+            <pre id="http-kirim" tabindex="0"></pre>
+          </figure>
+          <figure>
+            <figcaption><strong>Dibalas server</strong></figcaption>
+            <pre id="http-balas" tabindex="0"></pre>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="kaki">
+      <p>
+        Prediksi ini untuk belajar dan perkiraan awal, bukan pengganti uji tekan di laboratorium.
+      </p>
+      <p>
+        Data:
+        <a href="https://doi.org/10.24432/C5PK67">Concrete Compressive Strength</a>, I-Cheng Yeh
+        (1998), UCI Machine Learning Repository, CC BY 4.0. Kelas mutu: Tabel SKh.1.7.1.1,
+        Direktorat Jenderal Bina Marga (2025).
+      </p>
+    </footer>
+  </body>
+</html>

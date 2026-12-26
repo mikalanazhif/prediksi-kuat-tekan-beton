@@ -1,0 +1,1124 @@
+{
+  "versi": {
+    "python": "3.13.18",
+    "scikit_learn": "1.10.0"
+  },
+  "data": {
+    "baris_latih": 813,
+    "baris_uji": 192,
+    "resep_latih": 341,
+    "resep_uji": 86
+  },
+  "parameter": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 10
+  },
+  "perbandingan": [
+    {
+      "model": "Regresi linear (Ridge)",
+      "mae": 5.629,
+      "rmse": 7.218,
+      "r2": 0.803
+    },
+    {
+      "model": "Neural network (MLP 64-32)",
+      "mae": 4.564,
+      "rmse": 6.377,
+      "r2": 0.843
+    },
+    {
+      "model": "Random Forest",
+      "mae": 4.188,
+      "rmse": 5.974,
+      "r2": 0.866
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae": 3.979,
+      "rmse": 5.799,
+      "r2": 0.873
+    },
+    {
+      "model": "Gradient Boosting + arah fisika",
+      "mae": 4.142,
+      "rmse": 6.049,
+      "r2": 0.862
+    }
+  ],
+  "acak_biasa": {
+    "mae": 3.221,
+    "rmse": 4.586,
+    "r2": 0.92
+  },
+  "melawan_fisika": {
+    "tanpa_arah": {
+      "air_ditambah_malah_menguat": 18.6,
+      "semen_ditambah_malah_melemah": 9.3,
+      "umur_bertambah_malah_melemah": 4.7
+    },
+    "dengan_arah": {
+      "air_ditambah_malah_menguat": 0.0,
+      "semen_ditambah_malah_melemah": 0.0,
+      "umur_bertambah_malah_melemah": 0.0
+    }
+  },
+  "uji": {
+    "mae": 3.64,
+    "rmse": 4.89,
+    "r2": 0.9,
+    "persen_dalam_rentang": 83.9
+  },
+  "margin": {
+    "dasar": 2.411,
+    "per_mpa": 0.1196
+  },
+  "umur_kurva": [
+    3,
+    7,
+    14,
+    28,
+    56,
+    90,
+    180,
+    365
+  ],
+  "rentang": {
+    "semen": {
+      "min": 102.0,
+      "max": 540.0
+    },
+    "slag": {
+      "min": 0.0,
+      "max": 359.4
+    },
+    "fly_ash": {
+      "min": 0.0,
+      "max": 200.1
+    },
+    "air": {
+      "min": 121.8,
+      "max": 247.0
+    },
+    "superplasticizer": {
+      "min": 0.0,
+      "max": 32.2
+    },
+    "agregat_kasar": {
+      "min": 801.0,
+      "max": 1145.0
+    },
+    "agregat_halus": {
+      "min": 594.0,
+      "max": 992.6
+    },
+    "umur": {
+      "min": 1.0,
+      "max": 365.0
+    },
+    "total_massa": {
+      "min": 2194.6,
+      "max": 2551.0
+    },
+    "rasio_air_binder": {
+      "min": 0.24,
+      "max": 0.9
+    }
+  },
+  "pengaruh": [
+    {
+      "nama": "semen",
+      "mae_naik": 11.06
+    },
+    {
+      "nama": "umur",
+      "mae_naik": 8.08
+    },
+    {
+      "nama": "slag",
+      "mae_naik": 4.73
+    },
+    {
+      "nama": "fly_ash",
+      "mae_naik": 2.52
+    },
+    {
+      "nama": "air",
+      "mae_naik": 2.26
+    },
+    {
+      "nama": "agregat_kasar",
+      "mae_naik": 0.53
+    },
+    {
+      "nama": "superplasticizer",
+      "mae_naik": 0.43
+    },
+    {
+      "nama": "agregat_halus",
+      "mae_naik": 0.32
+    }
+  ],
+  "titik_uji": [
+    {
+      "lab": 47.03,
+      "prediksi": 49.59,
+      "umur": 90
+    },
+    {
+      "lab": 43.7,
+      "prediksi": 44.35,
+      "umur": 365
+    },
+    {
+      "lab": 36.45,
+      "prediksi": 37.65,
+      "umur": 28
+    },
+    {
+      "lab": 45.85,
+      "prediksi": 38.83,
+      "umur": 28
+    },
+    {
+      "lab": 40.56,
+      "prediksi": 44.0,
+      "umur": 90
+    },
+    {
+      "lab": 41.15,
+      "prediksi": 44.29,
+      "umur": 270
+    },
+    {
+      "lab": 52.91,
+      "prediksi": 53.19,
+      "umur": 365
+    },
+    {
+      "lab": 40.76,
+      "prediksi": 44.29,
+      "umur": 180
+    },
+    {
+      "lab": 32.82,
+      "prediksi": 26.0,
+      "umur": 7
+    },
+    {
+      "lab": 51.73,
+      "prediksi": 53.07,
+      "umur": 270
+    },
+    {
+      "lab": 48.7,
+      "prediksi": 51.28,
+      "umur": 180
+    },
+    {
+      "lab": 28.1,
+      "prediksi": 31.84,
+      "umur": 3
+    },
+    {
+      "lab": 41.3,
+      "prediksi": 35.46,
+      "umur": 3
+    },
+    {
+      "lab": 39.3,
+      "prediksi": 34.05,
+      "umur": 3
+    },
+    {
+      "lab": 34.9,
+      "prediksi": 41.28,
+      "umur": 7
+    },
+    {
+      "lab": 46.9,
+      "prediksi": 44.28,
+      "umur": 7
+    },
+    {
+      "lab": 56.1,
+      "prediksi": 49.11,
+      "umur": 7
+    },
+    {
+      "lab": 50.7,
+      "prediksi": 60.94,
+      "umur": 28
+    },
+    {
+      "lab": 56.4,
+      "prediksi": 61.6,
+      "umur": 28
+    },
+    {
+      "lab": 66.0,
+      "prediksi": 70.92,
+      "umur": 28
+    },
+    {
+      "lab": 55.2,
+      "prediksi": 65.95,
+      "umur": 56
+    },
+    {
+      "lab": 58.8,
+      "prediksi": 67.78,
+      "umur": 56
+    },
+    {
+      "lab": 71.7,
+      "prediksi": 77.59,
+      "umur": 56
+    },
+    {
+      "lab": 57.6,
+      "prediksi": 66.82,
+      "umur": 91
+    },
+    {
+      "lab": 59.2,
+      "prediksi": 68.69,
+      "umur": 91
+    },
+    {
+      "lab": 73.3,
+      "prediksi": 78.41,
+      "umur": 91
+    },
+    {
+      "lab": 10.38,
+      "prediksi": 8.45,
+      "umur": 3
+    },
+    {
+      "lab": 22.14,
+      "prediksi": 20.47,
+      "umur": 14
+    },
+    {
+      "lab": 22.84,
+      "prediksi": 24.47,
+      "umur": 28
+    },
+    {
+      "lab": 27.66,
+      "prediksi": 32.43,
+      "umur": 56
+    },
+    {
+      "lab": 34.56,
+      "prediksi": 35.24,
+      "umur": 100
+    },
+    {
+      "lab": 12.45,
+      "prediksi": 13.89,
+      "umur": 3
+    },
+    {
+      "lab": 24.99,
+      "prediksi": 26.95,
+      "umur": 14
+    },
+    {
+      "lab": 25.72,
+      "prediksi": 32.15,
+      "umur": 28
+    },
+    {
+      "lab": 33.96,
+      "prediksi": 40.95,
+      "umur": 56
+    },
+    {
+      "lab": 37.34,
+      "prediksi": 45.04,
+      "umur": 100
+    },
+    {
+      "lab": 9.45,
+      "prediksi": 10.85,
+      "umur": 3
+    },
+    {
+      "lab": 22.72,
+      "prediksi": 22.47,
+      "umur": 14
+    },
+    {
+      "lab": 28.47,
+      "prediksi": 27.31,
+      "umur": 28
+    },
+    {
+      "lab": 38.56,
+      "prediksi": 36.6,
+      "umur": 56
+    },
+    {
+      "lab": 40.39,
+      "prediksi": 41.12,
+      "umur": 100
+    },
+    {
+      "lab": 13.36,
+      "prediksi": 8.71,
+      "umur": 3
+    },
+    {
+      "lab": 22.32,
+      "prediksi": 23.18,
+      "umur": 14
+    },
+    {
+      "lab": 24.54,
+      "prediksi": 27.87,
+      "umur": 28
+    },
+    {
+      "lab": 31.35,
+      "prediksi": 36.23,
+      "umur": 56
+    },
+    {
+      "lab": 40.86,
+      "prediksi": 39.64,
+      "umur": 100
+    },
+    {
+      "lab": 13.82,
+      "prediksi": 12.65,
+      "umur": 3
+    },
+    {
+      "lab": 24.92,
+      "prediksi": 26.44,
+      "umur": 14
+    },
+    {
+      "lab": 29.22,
+      "prediksi": 31.06,
+      "umur": 28
+    },
+    {
+      "lab": 38.33,
+      "prediksi": 38.77,
+      "umur": 56
+    },
+    {
+      "lab": 42.35,
+      "prediksi": 41.8,
+      "umur": 100
+    },
+    {
+      "lab": 19.52,
+      "prediksi": 12.13,
+      "umur": 3
+    },
+    {
+      "lab": 31.35,
+      "prediksi": 24.63,
+      "umur": 14
+    },
+    {
+      "lab": 38.5,
+      "prediksi": 30.28,
+      "umur": 28
+    },
+    {
+      "lab": 45.08,
+      "prediksi": 39.01,
+      "umur": 56
+    },
+    {
+      "lab": 47.82,
+      "prediksi": 43.23,
+      "umur": 100
+    },
+    {
+      "lab": 17.22,
+      "prediksi": 11.35,
+      "umur": 3
+    },
+    {
+      "lab": 29.93,
+      "prediksi": 24.85,
+      "umur": 14
+    },
+    {
+      "lab": 29.65,
+      "prediksi": 29.4,
+      "umur": 28
+    },
+    {
+      "lab": 36.97,
+      "prediksi": 37.61,
+      "umur": 56
+    },
+    {
+      "lab": 43.58,
+      "prediksi": 41.01,
+      "umur": 100
+    },
+    {
+      "lab": 7.4,
+      "prediksi": 7.76,
+      "umur": 3
+    },
+    {
+      "lab": 23.51,
+      "prediksi": 19.67,
+      "umur": 14
+    },
+    {
+      "lab": 31.12,
+      "prediksi": 26.0,
+      "umur": 28
+    },
+    {
+      "lab": 39.15,
+      "prediksi": 36.81,
+      "umur": 56
+    },
+    {
+      "lab": 48.15,
+      "prediksi": 41.4,
+      "umur": 100
+    },
+    {
+      "lab": 18.02,
+      "prediksi": 19.48,
+      "umur": 3
+    },
+    {
+      "lab": 38.6,
+      "prediksi": 33.57,
+      "umur": 14
+    },
+    {
+      "lab": 52.2,
+      "prediksi": 42.94,
+      "umur": 28
+    },
+    {
+      "lab": 53.96,
+      "prediksi": 54.16,
+      "umur": 56
+    },
+    {
+      "lab": 56.63,
+      "prediksi": 58.14,
+      "umur": 100
+    },
+    {
+      "lab": 64.02,
+      "prediksi": 54.9,
+      "umur": 28
+    },
+    {
+      "lab": 41.37,
+      "prediksi": 48.27,
+      "umur": 28
+    },
+    {
+      "lab": 60.28,
+      "prediksi": 63.93,
+      "umur": 28
+    },
+    {
+      "lab": 56.83,
+      "prediksi": 60.25,
+      "umur": 28
+    },
+    {
+      "lab": 51.02,
+      "prediksi": 64.47,
+      "umur": 28
+    },
+    {
+      "lab": 55.55,
+      "prediksi": 55.05,
+      "umur": 28
+    },
+    {
+      "lab": 39.3,
+      "prediksi": 33.83,
+      "umur": 28
+    },
+    {
+      "lab": 67.87,
+      "prediksi": 52.74,
+      "umur": 28
+    },
+    {
+      "lab": 58.52,
+      "prediksi": 62.71,
+      "umur": 28
+    },
+    {
+      "lab": 14.94,
+      "prediksi": 19.44,
+      "umur": 3
+    },
+    {
+      "lab": 12.55,
+      "prediksi": 9.6,
+      "umur": 3
+    },
+    {
+      "lab": 11.98,
+      "prediksi": 8.55,
+      "umur": 3
+    },
+    {
+      "lab": 31.81,
+      "prediksi": 33.19,
+      "umur": 14
+    },
+    {
+      "lab": 19.42,
+      "prediksi": 21.35,
+      "umur": 14
+    },
+    {
+      "lab": 20.73,
+      "prediksi": 23.39,
+      "umur": 14
+    },
+    {
+      "lab": 41.2,
+      "prediksi": 40.8,
+      "umur": 28
+    },
+    {
+      "lab": 24.85,
+      "prediksi": 26.09,
+      "umur": 28
+    },
+    {
+      "lab": 33.27,
+      "prediksi": 27.97,
+      "umur": 28
+    },
+    {
+      "lab": 51.72,
+      "prediksi": 52.94,
+      "umur": 56
+    },
+    {
+      "lab": 31.72,
+      "prediksi": 35.38,
+      "umur": 56
+    },
+    {
+      "lab": 39.27,
+      "prediksi": 36.19,
+      "umur": 56
+    },
+    {
+      "lab": 53.66,
+      "prediksi": 55.99,
+      "umur": 100
+    },
+    {
+      "lab": 33.56,
+      "prediksi": 39.97,
+      "umur": 100
+    },
+    {
+      "lab": 40.15,
+      "prediksi": 39.8,
+      "umur": 100
+    },
+    {
+      "lab": 50.24,
+      "prediksi": 55.01,
+      "umur": 28
+    },
+    {
+      "lab": 46.68,
+      "prediksi": 55.78,
+      "umur": 28
+    },
+    {
+      "lab": 22.75,
+      "prediksi": 31.82,
+      "umur": 3
+    },
+    {
+      "lab": 25.51,
+      "prediksi": 31.93,
+      "umur": 3
+    },
+    {
+      "lab": 36.84,
+      "prediksi": 39.3,
+      "umur": 7
+    },
+    {
+      "lab": 45.9,
+      "prediksi": 40.02,
+      "umur": 7
+    },
+    {
+      "lab": 56.34,
+      "prediksi": 61.45,
+      "umur": 56
+    },
+    {
+      "lab": 47.97,
+      "prediksi": 62.28,
+      "umur": 56
+    },
+    {
+      "lab": 44.03,
+      "prediksi": 56.22,
+      "umur": 28
+    },
+    {
+      "lab": 55.45,
+      "prediksi": 55.56,
+      "umur": 28
+    },
+    {
+      "lab": 57.92,
+      "prediksi": 53.98,
+      "umur": 28
+    },
+    {
+      "lab": 29.55,
+      "prediksi": 25.27,
+      "umur": 3
+    },
+    {
+      "lab": 37.92,
+      "prediksi": 38.07,
+      "umur": 7
+    },
+    {
+      "lab": 61.86,
+      "prediksi": 60.23,
+      "umur": 56
+    },
+    {
+      "lab": 72.1,
+      "prediksi": 63.05,
+      "umur": 28
+    },
+    {
+      "lab": 32.11,
+      "prediksi": 33.88,
+      "umur": 3
+    },
+    {
+      "lab": 40.29,
+      "prediksi": 44.54,
+      "umur": 7
+    },
+    {
+      "lab": 74.36,
+      "prediksi": 69.64,
+      "umur": 56
+    },
+    {
+      "lab": 11.96,
+      "prediksi": 12.05,
+      "umur": 7
+    },
+    {
+      "lab": 22.63,
+      "prediksi": 28.87,
+      "umur": 28
+    },
+    {
+      "lab": 24.1,
+      "prediksi": 27.01,
+      "umur": 180
+    },
+    {
+      "lab": 25.08,
+      "prediksi": 28.43,
+      "umur": 365
+    },
+    {
+      "lab": 34.49,
+      "prediksi": 32.12,
+      "umur": 180
+    },
+    {
+      "lab": 36.15,
+      "prediksi": 33.72,
+      "umur": 365
+    },
+    {
+      "lab": 12.54,
+      "prediksi": 11.25,
+      "umur": 3
+    },
+    {
+      "lab": 27.53,
+      "prediksi": 24.45,
+      "umur": 28
+    },
+    {
+      "lab": 32.92,
+      "prediksi": 30.9,
+      "umur": 90
+    },
+    {
+      "lab": 9.99,
+      "prediksi": 6.7,
+      "umur": 7
+    },
+    {
+      "lab": 7.84,
+      "prediksi": 14.67,
+      "umur": 7
+    },
+    {
+      "lab": 12.25,
+      "prediksi": 25.61,
+      "umur": 28
+    },
+    {
+      "lab": 26.06,
+      "prediksi": 28.51,
+      "umur": 7
+    },
+    {
+      "lab": 38.21,
+      "prediksi": 40.17,
+      "umur": 28
+    },
+    {
+      "lab": 43.7,
+      "prediksi": 40.82,
+      "umur": 28
+    },
+    {
+      "lab": 30.14,
+      "prediksi": 31.48,
+      "umur": 7
+    },
+    {
+      "lab": 43.38,
+      "prediksi": 44.08,
+      "umur": 90
+    },
+    {
+      "lab": 4.57,
+      "prediksi": 3.54,
+      "umur": 3
+    },
+    {
+      "lab": 25.46,
+      "prediksi": 27.76,
+      "umur": 90
+    },
+    {
+      "lab": 33.66,
+      "prediksi": 32.26,
+      "umur": 28
+    },
+    {
+      "lab": 7.68,
+      "prediksi": 7.42,
+      "umur": 7
+    },
+    {
+      "lab": 17.28,
+      "prediksi": 18.88,
+      "umur": 28
+    },
+    {
+      "lab": 16.89,
+      "prediksi": 16.93,
+      "umur": 7
+    },
+    {
+      "lab": 9.69,
+      "prediksi": 10.6,
+      "umur": 3
+    },
+    {
+      "lab": 14.31,
+      "prediksi": 14.64,
+      "umur": 3
+    },
+    {
+      "lab": 17.44,
+      "prediksi": 18.85,
+      "umur": 7
+    },
+    {
+      "lab": 31.74,
+      "prediksi": 30.52,
+      "umur": 28
+    },
+    {
+      "lab": 37.91,
+      "prediksi": 39.37,
+      "umur": 90
+    },
+    {
+      "lab": 39.38,
+      "prediksi": 40.86,
+      "umur": 120
+    },
+    {
+      "lab": 12.05,
+      "prediksi": 7.75,
+      "umur": 7
+    },
+    {
+      "lab": 17.54,
+      "prediksi": 18.6,
+      "umur": 28
+    },
+    {
+      "lab": 6.27,
+      "prediksi": 24.54,
+      "umur": 1
+    },
+    {
+      "lab": 14.7,
+      "prediksi": 24.54,
+      "umur": 3
+    },
+    {
+      "lab": 23.22,
+      "prediksi": 27.8,
+      "umur": 7
+    },
+    {
+      "lab": 27.92,
+      "prediksi": 33.03,
+      "umur": 14
+    },
+    {
+      "lab": 31.35,
+      "prediksi": 37.49,
+      "umur": 28
+    },
+    {
+      "lab": 16.5,
+      "prediksi": 23.01,
+      "umur": 28
+    },
+    {
+      "lab": 26.86,
+      "prediksi": 25.92,
+      "umur": 28
+    },
+    {
+      "lab": 30.12,
+      "prediksi": 31.78,
+      "umur": 28
+    },
+    {
+      "lab": 52.82,
+      "prediksi": 52.28,
+      "umur": 28
+    },
+    {
+      "lab": 18.03,
+      "prediksi": 18.9,
+      "umur": 28
+    },
+    {
+      "lab": 32.84,
+      "prediksi": 36.29,
+      "umur": 28
+    },
+    {
+      "lab": 31.18,
+      "prediksi": 26.9,
+      "umur": 28
+    },
+    {
+      "lab": 28.63,
+      "prediksi": 28.89,
+      "umur": 28
+    },
+    {
+      "lab": 44.39,
+      "prediksi": 42.44,
+      "umur": 28
+    },
+    {
+      "lab": 25.56,
+      "prediksi": 22.44,
+      "umur": 28
+    },
+    {
+      "lab": 36.44,
+      "prediksi": 33.47,
+      "umur": 28
+    },
+    {
+      "lab": 32.96,
+      "prediksi": 32.66,
+      "umur": 28
+    },
+    {
+      "lab": 23.84,
+      "prediksi": 25.14,
+      "umur": 28
+    },
+    {
+      "lab": 19.01,
+      "prediksi": 13.3,
+      "umur": 28
+    },
+    {
+      "lab": 8.54,
+      "prediksi": 7.92,
+      "umur": 28
+    },
+    {
+      "lab": 32.24,
+      "prediksi": 30.59,
+      "umur": 28
+    },
+    {
+      "lab": 29.72,
+      "prediksi": 26.69,
+      "umur": 28
+    },
+    {
+      "lab": 15.52,
+      "prediksi": 15.15,
+      "umur": 28
+    },
+    {
+      "lab": 35.86,
+      "prediksi": 44.09,
+      "umur": 28
+    },
+    {
+      "lab": 33.8,
+      "prediksi": 35.88,
+      "umur": 28
+    },
+    {
+      "lab": 15.34,
+      "prediksi": 16.37,
+      "umur": 28
+    },
+    {
+      "lab": 24.34,
+      "prediksi": 19.11,
+      "umur": 28
+    },
+    {
+      "lab": 29.41,
+      "prediksi": 22.44,
+      "umur": 28
+    },
+    {
+      "lab": 18.29,
+      "prediksi": 20.15,
+      "umur": 28
+    },
+    {
+      "lab": 32.72,
+      "prediksi": 33.51,
+      "umur": 28
+    },
+    {
+      "lab": 25.56,
+      "prediksi": 22.26,
+      "umur": 28
+    },
+    {
+      "lab": 32.96,
+      "prediksi": 32.42,
+      "umur": 28
+    },
+    {
+      "lab": 29.73,
+      "prediksi": 26.43,
+      "umur": 28
+    },
+    {
+      "lab": 13.2,
+      "prediksi": 13.13,
+      "umur": 28
+    },
+    {
+      "lab": 37.43,
+      "prediksi": 36.43,
+      "umur": 28
+    },
+    {
+      "lab": 13.29,
+      "prediksi": 12.77,
+      "umur": 28
+    },
+    {
+      "lab": 35.87,
+      "prediksi": 43.02,
+      "umur": 28
+    },
+    {
+      "lab": 29.07,
+      "prediksi": 34.73,
+      "umur": 28
+    },
+    {
+      "lab": 9.74,
+      "prediksi": 10.02,
+      "umur": 28
+    },
+    {
+      "lab": 16.5,
+      "prediksi": 22.8,
+      "umur": 28
+    },
+    {
+      "lab": 19.99,
+      "prediksi": 20.88,
+      "umur": 28
+    },
+    {
+      "lab": 33.42,
+      "prediksi": 33.54,
+      "umur": 28
+    },
+    {
+      "lab": 30.12,
+      "prediksi": 31.67,
+      "umur": 28
+    },
+    {
+      "lab": 44.61,
+      "prediksi": 44.45,
+      "umur": 28
+    },
+    {
+      "lab": 65.91,
+      "prediksi": 67.22,
+      "umur": 28
+    },
+    {
+      "lab": 15.09,
+      "prediksi": 14.9,
+      "umur": 28
+    },
+    {
+      "lab": 35.23,
+      "prediksi": 34.61,
+      "umur": 28
+    },
+    {
+      "lab": 42.14,
+      "prediksi": 40.06,
+      "umur": 28
+    }
+  ]
+}
