@@ -4,9 +4,9 @@ Aplikasi web untuk memperkirakan kuat tekan beton (MPa) dari komposisi campuran 
 
 | | |
 |---|---|
-| Website | https://GANTI-NAMA-PROYEK.vercel.app |
+| Website | https://prediksi-kuat-tekan-beton-nine.vercel.app/ |
 | Dokumentasi API | https://GANTI-NAMA-PROYEK.vercel.app/docs |
-| Dibuat oleh | GANTI: nama dan NIM |
+| Dibuat oleh | Muhammad Mikala Nazhif (245060300111008) |
 
 ![Tampilan aplikasi](docs/tampilan.jpg)
 
