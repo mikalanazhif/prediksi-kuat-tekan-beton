@@ -5,7 +5,7 @@ Aplikasi web untuk memperkirakan kuat tekan beton (MPa) dari komposisi campuran 
 | | |
 |---|---|
 | Website | https://prediksi-kuat-tekan-beton-nine.vercel.app/ |
-| Dokumentasi API | https://prediksi-kuat-tekan-beton.vercel.app/docs |
+| Dokumentasi API | https://prediksi-kuat-tekan-beton-nine.vercel.app/docs |
 | Dibuat oleh | Muhammad Mikala Nazhif (245060300111008) |
 
 ![Tampilan aplikasi](docs/tampilan.jpg)
