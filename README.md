@@ -221,7 +221,7 @@ def prediksi(campuran: Campuran):
 Butuh Python 3.12 atau lebih baru.
 
 ```bash
-git clone https://github.com/GANTI-USERNAME/prediksi-kuat-tekan-beton.git
+git clone https://github.com/mikalanazhif/prediksi-kuat-tekan-beton.git
 cd prediksi-kuat-tekan-beton
 python -m venv .venv
 .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
