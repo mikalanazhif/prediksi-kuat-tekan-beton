@@ -1,12 +1,10 @@
 """Preprocessing yang dipakai bersama oleh training dan server.
 
-Fungsi ini sengaja ditaruh di modul sendiri. File .joblib hanya menyimpan
-rujukan ke nama fungsi (app.fitur.tambah_fitur), bukan isi fungsinya, jadi
-server harus bisa mengimpor modul yang sama dengan yang dipakai saat training.
+Keduanya mengimpor fungsi yang sama, jadi data yang masuk ke model saat prediksi
+dijamin diolah dengan cara yang sama seperti saat training.
 """
 
 import numpy as np
-import pandas as pd
 
 # Tujuh bahan dalam kg per 1 m3 beton. Urutannya harus sama saat training dan prediksi.
 BAHAN = [
@@ -19,13 +17,18 @@ BAHAN = [
     "agregat_halus",
 ]
 KOLOM = BAHAN + ["umur"]
+FITUR = KOLOM + ["binder", "rasio_air_semen", "rasio_air_binder", "log_umur"]
 
 
-def tambah_fitur(X: pd.DataFrame) -> pd.DataFrame:
+def tambah_fitur(X) -> np.ndarray:
     """Menambah empat fitur turunan dari ilmu beton ke delapan input asli."""
-    X = X[KOLOM].copy()
-    X["binder"] = X["semen"] + X["slag"] + X["fly_ash"]
-    X["rasio_air_semen"] = X["air"] / X["semen"]
-    X["rasio_air_binder"] = X["air"] / X["binder"]  # makin kecil, beton makin kuat
-    X["log_umur"] = np.log1p(X["umur"])  # kekuatan naik cepat di awal, lalu melandai
-    return X
+    X = np.asarray(X, dtype=np.float64)
+    semen, slag, fly_ash, air, umur = X[:, [0, 1, 2, 3, 7]].T
+    binder = semen + slag + fly_ash
+    turunan = [
+        binder,
+        air / semen,
+        air / binder,  # makin kecil, beton makin kuat
+        np.log1p(umur),  # kekuatan naik cepat di awal, lalu melandai
+    ]
+    return np.column_stack([X, *turunan]).astype(np.float32)

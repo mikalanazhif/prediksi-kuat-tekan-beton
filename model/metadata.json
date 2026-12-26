@@ -23,9 +23,9 @@
     },
     {
       "model": "Neural network (MLP 64-32)",
-      "mae": 4.564,
-      "rmse": 6.377,
-      "r2": 0.843
+      "mae": 4.536,
+      "rmse": 6.384,
+      "r2": 0.842
     },
     {
       "model": "Random Forest",
@@ -35,20 +35,20 @@
     },
     {
       "model": "Gradient Boosting",
-      "mae": 3.979,
-      "rmse": 5.799,
-      "r2": 0.873
+      "mae": 3.985,
+      "rmse": 5.813,
+      "r2": 0.872
     },
     {
       "model": "Gradient Boosting + arah fisika",
-      "mae": 4.142,
-      "rmse": 6.049,
-      "r2": 0.862
+      "mae": 4.147,
+      "rmse": 6.065,
+      "r2": 0.861
     }
   ],
   "acak_biasa": {
-    "mae": 3.221,
-    "rmse": 4.586,
+    "mae": 3.22,
+    "rmse": 4.585,
     "r2": 0.92
   },
   "melawan_fisika": {
@@ -64,9 +64,9 @@
     }
   },
   "uji": {
-    "mae": 3.64,
-    "rmse": 4.89,
-    "r2": 0.9,
+    "mae": 3.63,
+    "rmse": 4.86,
+    "r2": 0.901,
     "persen_dalam_rentang": 83.9
   },
   "margin": {
@@ -128,7 +128,7 @@
   "pengaruh": [
     {
       "nama": "semen",
-      "mae_naik": 11.06
+      "mae_naik": 11.11
     },
     {
       "nama": "umur",
@@ -136,7 +136,7 @@
     },
     {
       "nama": "slag",
-      "mae_naik": 4.73
+      "mae_naik": 4.78
     },
     {
       "nama": "fly_ash",
@@ -144,19 +144,19 @@
     },
     {
       "nama": "air",
-      "mae_naik": 2.26
+      "mae_naik": 2.29
     },
     {
       "nama": "agregat_kasar",
-      "mae_naik": 0.53
+      "mae_naik": 0.5
     },
     {
       "nama": "superplasticizer",
-      "mae_naik": 0.43
+      "mae_naik": 0.46
     },
     {
       "nama": "agregat_halus",
-      "mae_naik": 0.32
+      "mae_naik": 0.31
     }
   ],
   "titik_uji": [
@@ -217,7 +217,7 @@
     },
     {
       "lab": 28.1,
-      "prediksi": 31.84,
+      "prediksi": 31.66,
       "umur": 3
     },
     {
@@ -232,7 +232,7 @@
     },
     {
       "lab": 34.9,
-      "prediksi": 41.28,
+      "prediksi": 40.98,
       "umur": 7
     },
     {
@@ -247,7 +247,7 @@
     },
     {
       "lab": 50.7,
-      "prediksi": 60.94,
+      "prediksi": 60.56,
       "umur": 28
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "lab": 55.2,
-      "prediksi": 65.95,
+      "prediksi": 65.57,
       "umur": 56
     },
     {
@@ -277,7 +277,7 @@
     },
     {
       "lab": 57.6,
-      "prediksi": 66.82,
+      "prediksi": 66.45,
       "umur": 91
     },
     {
@@ -442,27 +442,27 @@
     },
     {
       "lab": 17.22,
-      "prediksi": 11.35,
+      "prediksi": 12.27,
       "umur": 3
     },
     {
       "lab": 29.93,
-      "prediksi": 24.85,
+      "prediksi": 25.99,
       "umur": 14
     },
     {
       "lab": 29.65,
-      "prediksi": 29.4,
+      "prediksi": 30.79,
       "umur": 28
     },
     {
       "lab": 36.97,
-      "prediksi": 37.61,
+      "prediksi": 39.0,
       "umur": 56
     },
     {
       "lab": 43.58,
-      "prediksi": 41.01,
+      "prediksi": 42.33,
       "umur": 100
     },
     {
@@ -572,7 +572,7 @@
     },
     {
       "lab": 11.98,
-      "prediksi": 8.55,
+      "prediksi": 9.47,
       "umur": 3
     },
     {
@@ -587,7 +587,7 @@
     },
     {
       "lab": 20.73,
-      "prediksi": 23.39,
+      "prediksi": 24.52,
       "umur": 14
     },
     {
@@ -602,7 +602,7 @@
     },
     {
       "lab": 33.27,
-      "prediksi": 27.97,
+      "prediksi": 29.36,
       "umur": 28
     },
     {
@@ -617,7 +617,7 @@
     },
     {
       "lab": 39.27,
-      "prediksi": 36.19,
+      "prediksi": 37.58,
       "umur": 56
     },
     {
@@ -632,7 +632,7 @@
     },
     {
       "lab": 40.15,
-      "prediksi": 39.8,
+      "prediksi": 41.12,
       "umur": 100
     },
     {
@@ -682,7 +682,7 @@
     },
     {
       "lab": 55.45,
-      "prediksi": 55.56,
+      "prediksi": 55.04,
       "umur": 28
     },
     {
@@ -1052,7 +1052,7 @@
     },
     {
       "lab": 37.43,
-      "prediksi": 36.43,
+      "prediksi": 36.32,
       "umur": 28
     },
     {
@@ -1082,7 +1082,7 @@
     },
     {
       "lab": 19.99,
-      "prediksi": 20.88,
+      "prediksi": 21.59,
       "umur": 28
     },
     {
@@ -1092,12 +1092,12 @@
     },
     {
       "lab": 30.12,
-      "prediksi": 31.67,
+      "prediksi": 31.8,
       "umur": 28
     },
     {
       "lab": 44.61,
-      "prediksi": 44.45,
+      "prediksi": 44.52,
       "umur": 28
     },
     {
@@ -1112,7 +1112,7 @@
     },
     {
       "lab": 35.23,
-      "prediksi": 34.61,
+      "prediksi": 34.51,
       "umur": 28
     },
     {

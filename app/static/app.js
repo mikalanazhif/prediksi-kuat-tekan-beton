@@ -54,7 +54,7 @@ async function mintaPrediksi() {
   const dikirim = { ...campuran };
   const lab = hasilLab;
   const lambat = setTimeout(
-    () => tampilkanStatus("Server sedang bangun. Biasanya perlu sekitar satu menit."),
+    () => tampilkanStatus("Server sedang bangun. Tunggu beberapa detik."),
     2500,
   );
   const waktuKirim = performance.now();

@@ -2,10 +2,12 @@
 
 Jalankan dari folder utama proyek:
 
+    pip install -r training/requirements.txt
     python -m training.train
 
 Hasilnya:
-    model/model_beton.joblib   pipeline preprocessing + model
+    model/model_beton.joblib   pipeline scikit-learn lengkap (preprocessing + model)
+    model/model_beton.onnx     model yang sama dalam format ringan, dipakai server
     model/metadata.json        metrik, rentang input, dan data untuk grafik
     data/data_uji.csv          data uji yang tidak pernah dilihat model
 """
@@ -16,6 +18,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+import onnxruntime
 import pandas as pd
 import sklearn
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
@@ -33,8 +36,9 @@ from sklearn.model_selection import (
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
+from skl2onnx import to_onnx
 
-from app.fitur import BAHAN, KOLOM, tambah_fitur
+from app.fitur import BAHAN, FITUR, KOLOM, tambah_fitur
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 42
@@ -64,6 +68,7 @@ ARAH = {
     "rasio_air_semen": -1,
     "rasio_air_binder": -1,
 }
+ARAH_PER_FITUR = [ARAH.get(nama, 0) for nama in FITUR]
 
 SKOR = {
     "mae": "neg_mean_absolute_error",
@@ -110,6 +115,18 @@ def persen_melawan_fisika(model, resep: pd.DataFrame) -> dict:
     return {nama: round(float(kena.mean() * 100), 1) for nama, kena in kasus.items()}
 
 
+def simpan_onnx(model, X: pd.DataFrame) -> None:
+    """Mengubah model ke ONNX, supaya server tidak perlu memasang scikit-learn yang besar."""
+    fitur = tambah_fitur(X)
+    isi = to_onnx(model.named_steps["model"], fitur[:1]).SerializeToString()
+    (ROOT / "model" / "model_beton.onnx").write_bytes(isi)
+
+    hasil_onnx = onnxruntime.InferenceSession(isi).run(None, {"X": fitur})[0].ravel()
+    beda = np.abs(hasil_onnx - model.predict(X)).max()
+    print(f"Beda terbesar ONNX dan scikit-learn: {beda:.6f} MPa")
+    assert beda < 0.001, "Model ONNX tidak sama dengan model aslinya"
+
+
 def main() -> None:
     # 1. Data. Satu resep campuran bisa muncul beberapa kali dengan umur berbeda,
     #    jadi setiap resep diberi nomor kelompok.
@@ -127,7 +144,7 @@ def main() -> None:
 
     # 3. Cari pengaturan terbaik untuk model utama, hanya memakai data latih.
     pencarian = GridSearchCV(
-        rakit(("model", model_boosting(monotonic_cst=ARAH))),
+        rakit(("model", model_boosting(monotonic_cst=ARAH_PER_FITUR))),
         {
             "model__learning_rate": [0.05, 0.1],
             "model__max_leaf_nodes": [15, 31],
@@ -206,11 +223,10 @@ def main() -> None:
     urutan = np.argsort(pengaruh.importances_mean)[::-1]
 
     # 8. Simpan semuanya untuk dipakai server.
-    turunan = tambah_fitur(X)
     rentang = {k: {"min": float(X[k].min()), "max": float(X[k].max())} for k in KOLOM}
     for nama, nilai in {
         "total_massa": X[BAHAN].sum(axis=1),
-        "rasio_air_binder": turunan["rasio_air_binder"],
+        "rasio_air_binder": X["air"] / (X["semen"] + X["slag"] + X["fly_ash"]),
     }.items():
         rentang[nama] = {"min": round(float(nilai.min()), 2), "max": round(float(nilai.max()), 2)}
 
@@ -241,6 +257,7 @@ def main() -> None:
     }
     (ROOT / "model").mkdir(exist_ok=True)
     joblib.dump(model, ROOT / "model" / "model_beton.joblib", compress=3)
+    simpan_onnx(model, X)
     teks = json.dumps(metadata, indent=2, ensure_ascii=False)
     (ROOT / "model" / "metadata.json").write_text(teks, encoding="utf-8")
     data.iloc[uji].to_csv(ROOT / "data" / "data_uji.csv", index=False)

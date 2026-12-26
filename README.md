@@ -4,13 +4,11 @@ Aplikasi web untuk memperkirakan kuat tekan beton (MPa) dari komposisi campuran 
 
 | | |
 |---|---|
-| Website | https://GANTI-NAMA-SERVICE.onrender.com |
-| Dokumentasi API | https://GANTI-NAMA-SERVICE.onrender.com/docs |
-| Dibuat oleh | Muhammad Mikala Nazhif (245060300111008) |
+| Website | https://GANTI-NAMA-PROYEK.vercel.app |
+| Dokumentasi API | https://GANTI-NAMA-PROYEK.vercel.app/docs |
+| Dibuat oleh | GANTI: nama dan NIM |
 
 ![Tampilan aplikasi](docs/tampilan.jpg)
-
-Server gratis tertidur setelah 15 menit tanpa pengunjung. Kalau halaman lama terbuka, tunggu sekitar satu menit.
 
 ## Fitur utama
 
@@ -24,26 +22,26 @@ Server gratis tertidur setelah 15 menit tanpa pengunjung. Kalau halaman lama ter
 
 ## Arsitektur sistem dan alur jaringan
 
-Satu server menangani halaman web sekaligus REST API, jadi cukup satu link dan tidak perlu pengaturan CORS.
+Halaman web dan REST API berada di satu alamat, jadi cukup satu link dan tidak perlu pengaturan CORS. Vercel mengirim berkas halaman dari CDN, yaitu server salinan yang tersebar di banyak negara. Permintaan ke `/api` dan `/docs` diteruskan ke fungsi Python yang berisi FastAPI dan model.
 
 ```mermaid
 sequenceDiagram
     actor P as Pengguna
     participant B as Browser
-    participant L as Load balancer Render
+    participant V as Jaringan Vercel
     participant S as Uvicorn + FastAPI
-    participant M as Model (.joblib)
+    participant M as Model (.onnx)
 
     P->>B: Membuka link
-    B->>L: HTTPS GET / (port 443)
-    L->>S: HTTP GET / ke 0.0.0.0:$PORT
-    S-->>B: index.html, style.css, app.js
-    B->>S: GET /api/info
+    B->>V: HTTPS GET / (port 443)
+    V-->>B: index.html, style.css, app.js (dari CDN)
+    B->>V: HTTPS GET /api/info
+    V->>S: Teruskan ke fungsi Python
     S-->>B: Rentang input dan metrik model (JSON)
 
     P->>B: Menggeser slider
-    B->>L: HTTPS POST /api/prediksi (JSON)
-    L->>S: HTTP POST ke 0.0.0.0:$PORT
+    B->>V: HTTPS POST /api/prediksi (JSON)
+    V->>S: Teruskan ke fungsi Python
     S->>S: Periksa tipe dan rentang nilai
     S->>M: Tabel 10 baris (satu resep, 10 umur)
     M-->>S: Kuat tekan tiap umur
@@ -54,8 +52,8 @@ sequenceDiagram
 Yang terjadi saat pengguna menggeser slider:
 
 1. **Browser menyusun permintaan.** `app.js` mengubah isi form menjadi JSON lalu mengirimnya dengan `POST /api/prediksi`. Selama slider digeser, permintaan berikutnya baru dikirim setelah yang sebelumnya dibalas, supaya server tidak kebanjiran.
-2. **Permintaan berjalan lewat HTTPS.** DNS menerjemahkan alamat `onrender.com` menjadi alamat IP, lalu browser membuka koneksi terenkripsi (TLS) ke port 443 milik load balancer Render.
-3. **Load balancer meneruskannya.** Enkripsi dibuka di sini, lalu permintaan diteruskan sebagai HTTP biasa ke port tempat aplikasi mendengarkan.
+2. **Permintaan berjalan lewat HTTPS.** DNS menerjemahkan alamat `vercel.app` menjadi alamat IP, lalu browser membuka koneksi terenkripsi (TLS) ke port 443 milik jaringan Vercel.
+3. **Vercel meneruskannya ke fungsi Python** di Singapura. Kalau fungsinya sedang mati karena lama tidak dipakai, Vercel menyalakannya dulu. Ini disebut *cold start*, sehingga permintaan pertama bisa sedikit lebih lambat.
 4. **Uvicorn menerima, FastAPI memilih fungsi** berdasarkan metode dan alamatnya.
 5. **Pydantic memeriksa isinya.** Nilai yang kosong, bukan angka, atau di luar rentang langsung dibalas `422` tanpa menyentuh model.
 6. **Model menghitung** kuat tekan untuk umur yang dipilih, umur 28 hari, dan delapan titik kurva dalam satu panggilan.
@@ -63,10 +61,11 @@ Yang terjadi saat pengguna menggeser slider:
 
 ### Port binding
 
-Server dijalankan dengan `--host 0.0.0.0 --port $PORT`.
+Port adalah nomor pintu tempat sebuah server mendengarkan permintaan.
 
-- `127.0.0.1` hanya menerima koneksi dari komputer itu sendiri. `0.0.0.0` menerima dari semua antarmuka jaringan, jadi load balancer bisa menjangkau aplikasi.
-- Nomor port tidak ditulis mati di kode. Platform hosting yang menentukannya lewat variabel lingkungan `PORT` (di Render bawaannya 10000).
+- **Di komputer sendiri**, perintah `uvicorn app.main:app` membuka port 8000 di `127.0.0.1`. Alamat itu hanya bisa dijangkau dari komputer yang sama, jadi belum publik.
+- **Di Vercel**, runtime Python menyalakan Uvicorn di port kosong yang dipilih sistem operasi, lalu melaporkan nomornya ke platform. Pengunjung tetap masuk lewat port 443 (HTTPS), dan Vercel yang menyambungkannya. Karena itu tidak ada nomor port yang ditulis di kode.
+- **Di server biasa** seperti VPS atau Docker, port harus dibuka sendiri dengan `--host 0.0.0.0 --port $PORT`. `0.0.0.0` artinya menerima koneksi dari luar, bukan hanya dari komputer itu sendiri.
 
 ### Daftar rute
 
@@ -76,7 +75,7 @@ Server dijalankan dengan `--host 0.0.0.0 --port $PORT`.
 | GET | `/api/info` | Rentang input, metrik model, dan data grafik |
 | GET | `/api/contoh` | Satu baris acak dari data uji |
 | POST | `/api/prediksi` | Menerima campuran, membalas prediksi |
-| GET | `/api/health` | Pemeriksaan oleh platform hosting |
+| GET | `/api/health` | Cara cepat memeriksa apakah server hidup |
 | GET | `/docs` | Dokumentasi API interaktif dari FastAPI |
 
 `GET` dipakai untuk mengambil data. `POST` dipakai untuk prediksi karena browser mengirim delapan nilai di badan permintaan.
@@ -93,18 +92,19 @@ Langkah di `training/train.py`:
 4. Cari pengaturan terbaik dengan grid search dan validasi silang 5 lipatan.
 5. Bandingkan dengan empat model lain.
 6. Nilai model terpilih satu kali di data uji.
+7. Simpan model ke format ONNX untuk server, lalu pastikan hasilnya sama dengan model aslinya.
 
 Hasil validasi silang pada data latih:
 
 | Model | MAE (MPa) | RMSE (MPa) | R² |
 |---|---|---|---|
 | Regresi linear (Ridge) | 5,63 | 7,22 | 0,803 |
-| Neural network (MLP 64-32) | 4,56 | 6,38 | 0,843 |
+| Neural network (MLP 64-32) | 4,54 | 6,38 | 0,842 |
 | Random Forest | 4,19 | 5,97 | 0,866 |
-| Gradient Boosting | 3,98 | 5,80 | 0,873 |
-| **Gradient Boosting + arah fisika (dipakai)** | **4,14** | **6,05** | **0,862** |
+| Gradient Boosting | 3,98 | 5,81 | 0,872 |
+| **Gradient Boosting + arah fisika (dipakai)** | **4,15** | **6,07** | **0,861** |
 
-**Hasil akhir di data uji: MAE 3,64 MPa, RMSE 4,89 MPa, R² 0,90.** Sebanyak 84% hasil lab jatuh di dalam rentang yang ditampilkan aplikasi.
+**Hasil akhir di data uji: MAE 3,63 MPa, RMSE 4,86 MPa, R² 0,90.** Sebanyak 84% hasil lab jatuh di dalam rentang yang ditampilkan aplikasi.
 
 ### Kenapa memilih model yang sedikit kurang akurat?
 
@@ -120,39 +120,49 @@ Model yang dipakai diberi batasan arah lewat parameter `monotonic_cst`, jadi ket
 
 ### Kenapa data dibagi per resep, bukan per baris?
 
-Satu resep biasanya diuji pada beberapa umur. Kalau barisnya diacak biasa, resep yang sama muncul di data latih dan data penguji sekaligus, sehingga model terlihat lebih pintar dari kenyataannya. Pada validasi silang, pembagian acak memberi MAE 3,22 MPa, sedangkan pembagian per resep memberi 4,14 MPa. Angka kedua yang jujur, karena pengguna akan memasukkan resep baru.
+Satu resep biasanya diuji pada beberapa umur. Kalau barisnya diacak biasa, resep yang sama muncul di data latih dan data penguji sekaligus, sehingga model terlihat lebih pintar dari kenyataannya. Pada validasi silang, pembagian acak memberi MAE 3,22 MPa, sedangkan pembagian per resep memberi 4,15 MPa. Angka kedua yang jujur, karena pengguna akan memasukkan resep baru.
+
+### Kenapa ada dua berkas model?
+
+Model dilatih dengan scikit-learn dan disimpan sebagai `.joblib`. Untuk server, model yang sama diubah ke `.onnx`, format umum untuk menjalankan model tanpa library training-nya. Paket server menyusut dari sekitar 285 MB menjadi 178 MB dan menyala lebih cepat. Hasilnya tetap sama: `train.py` membandingkan keduanya dan berhenti kalau bedanya lebih dari 0,001 MPa.
 
 ## Bedah kode inti
 
 ### 1. Preprocessing data (`app/fitur.py`)
 
 ```python
-def tambah_fitur(X: pd.DataFrame) -> pd.DataFrame:
+def tambah_fitur(X) -> np.ndarray:
     """Menambah empat fitur turunan dari ilmu beton ke delapan input asli."""
-    X = X[KOLOM].copy()
-    X["binder"] = X["semen"] + X["slag"] + X["fly_ash"]
-    X["rasio_air_semen"] = X["air"] / X["semen"]
-    X["rasio_air_binder"] = X["air"] / X["binder"]  # makin kecil, beton makin kuat
-    X["log_umur"] = np.log1p(X["umur"])  # kekuatan naik cepat di awal, lalu melandai
-    return X
+    X = np.asarray(X, dtype=np.float64)
+    semen, slag, fly_ash, air, umur = X[:, [0, 1, 2, 3, 7]].T
+    binder = semen + slag + fly_ash
+    turunan = [
+        binder,
+        air / semen,
+        air / binder,  # makin kecil, beton makin kuat
+        np.log1p(umur),  # kekuatan naik cepat di awal, lalu melandai
+    ]
+    return np.column_stack([X, *turunan]).astype(np.float32)
 ```
 
 - Kekuatan beton lebih ditentukan oleh perbandingan air terhadap binder daripada oleh jumlah air saja. Dengan fitur turunan, model tidak perlu menebak perbandingan itu sendiri.
-- Fungsi ini menjadi langkah pertama `Pipeline` yang ikut tersimpan di file `.joblib`. Preprocessing saat training dan saat prediksi dijamin sama.
-- `X[KOLOM]` memaksa urutan kolom tetap sama.
+- `train.py` dan `main.py` mengimpor fungsi yang sama. Preprocessing saat training dan saat prediksi dijamin tidak berbeda.
+- Urutan kolomnya tetap: tujuh bahan, umur, lalu empat fitur turunan.
 
 ### 2. Pemanggilan dan inferensi model (`app/main.py`)
 
 ```python
 # Dimuat sekali saat server menyala, bukan setiap kali ada permintaan.
-MODEL = joblib.load(ROOT / "model" / "model_beton.joblib")
+MODEL = onnxruntime.InferenceSession(ROOT / "model" / "model_beton.onnx")
 ```
 
 ```python
 def hitung(campuran: dict, daftar_umur: list[int]) -> list[dict]:
     """Memprediksi satu resep pada beberapa umur dalam satu panggilan model."""
-    X = pd.DataFrame([{**campuran, "umur": umur} for umur in daftar_umur], columns=KOLOM)
-    prediksi_mpa = MODEL.predict(X).clip(min=0)  # kuat tekan tidak mungkin negatif
+    bahan = [campuran[nama] for nama in BAHAN]
+    X = tambah_fitur([[*bahan, umur] for umur in daftar_umur])
+    keluaran = MODEL.run(None, {"X": X})[0]
+    prediksi_mpa = keluaran.ravel().clip(min=0)  # kuat tekan tidak mungkin negatif
     hasil = []
     for umur, mpa in zip(daftar_umur, prediksi_mpa.tolist()):
         margin = INFO["margin"]["dasar"] + INFO["margin"]["per_mpa"] * mpa
@@ -211,7 +221,7 @@ def prediksi(campuran: Campuran):
 Butuh Python 3.12 atau lebih baru.
 
 ```bash
-git clone https://github.com/mikalanazhif/prediksi-kuat-tekan-beton.git
+git clone https://github.com/GANTI-USERNAME/prediksi-kuat-tekan-beton.git
 cd prediksi-kuat-tekan-beton
 python -m venv .venv
 .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
@@ -219,28 +229,32 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Buka http://127.0.0.1:8000. Untuk melatih ulang model, jalankan `python -m training.train` (sekitar setengah menit).
+Buka http://127.0.0.1:8000. Untuk melatih ulang model:
 
-## Deployment dari GitHub ke Render
+```bash
+pip install -r training/requirements.txt
+python -m training.train
+```
+
+## Deployment dari GitHub ke Vercel
 
 1. Unggah proyek ini ke repository GitHub.
-2. Daftar di [dashboard.render.com](https://dashboard.render.com) dan hubungkan akun GitHub.
-3. Klik **New**, pilih **Web Service**, lalu pilih repository ini.
-4. Isi formulirnya:
+2. Daftar di [vercel.com/signup](https://vercel.com/signup) memakai akun GitHub, dengan paket Hobby (gratis).
+3. Buka [vercel.com/new](https://vercel.com/new), hubungkan GitHub, lalu impor repository ini.
+4. Klik **Deploy**. Tidak ada pengaturan yang perlu diisi.
+5. Setelah selesai, link publiknya ada di bagian **Domains** pada halaman proyek.
 
-   | Kolom | Isi |
-   |---|---|
-   | Language | Python 3 |
-   | Branch | main |
-   | Region | Singapore |
-   | Build Command | `pip install -r requirements.txt` |
-   | Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
-   | Compute / Instance Type | Free |
-   | Health Check Path (di bagian Advanced) | `/api/health` |
+Yang dilakukan Vercel setelah tombol itu diklik:
 
-5. Klik **Deploy** dan tunggu sampai log menampilkan `Uvicorn running on http://0.0.0.0:10000`.
+1. Menyalin isi repository dari GitHub.
+2. Mengenali FastAPI dari `requirements.txt` dan `vercel.json`, lalu memasang library-nya.
+3. Menemukan variabel `app` di `app/main.py` dan membungkusnya menjadi fungsi Python.
+4. Menyalin isi `app/static` ke CDN.
+5. Membuat alamat `vercel.app` lengkap dengan sertifikat HTTPS.
 
-Setelah tombol itu diklik, Render menyalin isi repository, memasang library dengan Build Command, menyalakan server dengan Start Command, mendeteksi port yang terbuka, lalu mengarahkan alamat `onrender.com` ke sana lengkap dengan sertifikat HTTPS. Setiap `git push` ke branch `main` memicu proses yang sama secara otomatis.
+Setiap perubahan di branch `main` memicu proses yang sama secara otomatis.
+
+`vercel.json` berisi dua pengaturan: `framework` memastikan proyek dibaca sebagai FastAPI, dan `regions` menempatkan server di Singapura (`sin1`) supaya dekat dari Indonesia.
 
 Kenapa bukan Hugging Face Spaces? Membuat Space yang menjalankan server (Gradio atau Docker) di sana [sekarang butuh paket berbayar](https://huggingface.co/docs/hub/en/spaces-overview).
 
@@ -248,10 +262,9 @@ Kalau ada masalah:
 
 | Gejala | Penyebab | Perbaikan |
 |---|---|---|
-| Deploy gagal karena port tidak terdeteksi | Server tidak mendengarkan di `0.0.0.0:$PORT` | Samakan Start Command dengan tabel di atas |
-| `No module named 'app'` | Proyek berada di dalam subfolder repository | Pindahkan isinya ke akar repository, atau isi Root Directory |
-| Pemasangan library gagal | Versi Python berbeda | Pastikan berkas `.python-version` ikut terunggah |
-| Halaman pertama lama terbuka | Server gratis sedang bangun | Tunggu sekitar satu menit |
+| Pengunjung diminta login Vercel | Yang dibagikan alamat panjang milik satu deployment | Bagikan alamat dari bagian Domains |
+| Build gagal, `app` tidak ditemukan | Proyek berada di dalam subfolder repository | Pindahkan isinya ke akar repository, atau atur Root Directory |
+| Halaman terbuka, tapi angka tidak muncul | Fungsi Python bermasalah | Buka tab Logs di proyek Vercel |
 
 ## Struktur folder
 
@@ -264,12 +277,14 @@ data/
   concrete.csv         dataset asli
   data_uji.csv         20% resep yang disisihkan untuk pengujian
 model/
-  model_beton.joblib   bobot model beserta preprocessing-nya
+  model_beton.onnx     model yang dipakai server
+  model_beton.joblib   model asli scikit-learn beserta preprocessing-nya
   metadata.json        metrik, rentang input, dan data grafik
 training/
   train.py             training, perbandingan model, dan evaluasi
-.python-version        versi Python untuk server
-requirements.txt       daftar library
+  requirements.txt     library tambahan untuk training
+requirements.txt       library untuk server
+vercel.json            pengaturan deployment
 ```
 
 ## Keterbatasan
@@ -277,7 +292,7 @@ requirements.txt       daftar library
 - Data berasal dari kumpulan uji lab yang terbit tahun 1998. Semen dan agregat Indonesia masa kini bisa berperilaku berbeda.
 - Datanya sendiri tidak selalu konsisten. Ada resep dan umur yang persis sama dengan hasil uji berbeda sampai 33 MPa, jadi model mana pun punya batas ketelitian.
 - Kelas mutu memakai batas fc′ dari Bina Marga. fc′ adalah kuat tekan yang disyaratkan, sedangkan model memperkirakan kuat tekan rata-rata, jadi labelnya hanya ancar-ancar.
-- Hasilnya untuk belajar dan perkiraan awal, bukan pengganti uji tekan di laboratorium.
+- Hasilnya untuk belajar dan perkiraan awal. Keputusan struktur tetap butuh uji tekan di laboratorium.
 
 ## Sumber
 

@@ -5,28 +5,25 @@ Menjalankan di komputer sendiri:
     uvicorn app.main:app --reload
 """
 
+import csv
 import json
-import os
+import random
 from pathlib import Path
 
-# Server gratis hanya mendapat sebagian kecil CPU, jadi model cukup memakai satu thread.
-# Baris ini harus ada sebelum scikit-learn dimuat.
-os.environ.setdefault("OMP_NUM_THREADS", "1")
-
-import joblib
-import pandas as pd
+import onnxruntime
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app.fitur import BAHAN, KOLOM
+from app.fitur import BAHAN, tambah_fitur
 
 ROOT = Path(__file__).resolve().parent.parent
 
 # Dimuat sekali saat server menyala, bukan setiap kali ada permintaan.
-MODEL = joblib.load(ROOT / "model" / "model_beton.joblib")
+MODEL = onnxruntime.InferenceSession(ROOT / "model" / "model_beton.onnx")
 INFO = json.loads((ROOT / "model" / "metadata.json").read_text(encoding="utf-8"))
-DATA_UJI = pd.read_csv(ROOT / "data" / "data_uji.csv")
+with open(ROOT / "data" / "data_uji.csv", encoding="utf-8") as berkas:
+    DATA_UJI = [{k: float(v) for k, v in baris.items()} for baris in csv.DictReader(berkas)]
 
 # Batas bawah kuat tekan 28 hari (MPa), kelas mutu, dan penggunaan umumnya.
 # Sumber: Tabel SKh.1.7.1.1, Direktorat Jenderal Bina Marga, 2025.
@@ -83,8 +80,10 @@ class Campuran(BaseModel):
 
 def hitung(campuran: dict, daftar_umur: list[int]) -> list[dict]:
     """Memprediksi satu resep pada beberapa umur dalam satu panggilan model."""
-    X = pd.DataFrame([{**campuran, "umur": umur} for umur in daftar_umur], columns=KOLOM)
-    prediksi_mpa = MODEL.predict(X).clip(min=0)  # kuat tekan tidak mungkin negatif
+    bahan = [campuran[nama] for nama in BAHAN]
+    X = tambah_fitur([[*bahan, umur] for umur in daftar_umur])
+    keluaran = MODEL.run(None, {"X": X})[0]
+    prediksi_mpa = keluaran.ravel().clip(min=0)  # kuat tekan tidak mungkin negatif
     hasil = []
     for umur, mpa in zip(daftar_umur, prediksi_mpa.tolist()):
         margin = INFO["margin"]["dasar"] + INFO["margin"]["per_mpa"] * mpa
@@ -126,7 +125,7 @@ app = FastAPI(
 
 @app.get("/api/health")
 def health():
-    """Dipakai platform hosting untuk memeriksa apakah server hidup."""
+    """Cara cepat memeriksa apakah server hidup."""
     return {"status": "ok"}
 
 
@@ -139,8 +138,7 @@ def info():
 @app.get("/api/contoh")
 def contoh():
     """Satu baris acak dari data uji, lengkap dengan hasil lab aslinya."""
-    umur_standar = DATA_UJI["umur"].isin(INFO["umur_kurva"])
-    return DATA_UJI[umur_standar].sample(1).iloc[0].to_dict()
+    return random.choice([b for b in DATA_UJI if b["umur"] in INFO["umur_kurva"]])
 
 
 @app.post("/api/prediksi")
